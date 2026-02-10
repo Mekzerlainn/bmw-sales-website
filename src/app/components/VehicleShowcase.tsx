@@ -7,25 +7,25 @@ const vehicles = [
     {
         id: 1,
         name: 'BMW M4 Competition',
-        category: 'Performance',
+        category: 'Performans',
         price: '$74,700',
-        image: 'https://images.unsplash.com/photo-1642327996185-812b0dca0e86?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxCTVclMjBNJTIwcGVyZm9ybWFuY2UlMjBjb3VwZXxlbnwxfHx8fDE3NzA2NTQwMjV8MA&ixlib=rb-4.1.0&q=80&w=1080',
+        image: 'https://images.unsplash.com/photo-1642327996185-812b0dca0e86?auto=format&fit=crop&q=80&w=1200',
         specs: {
-            hp: '503 HP',
-            speed: '3.8s 0-60',
-            efficiency: '16/23 MPG',
+            hp: '503 BG',
+            speed: '3.8sn 0-100',
+            efficiency: '9.8 Lt/100km',
         },
     },
     {
         id: 2,
-        name: 'BMW 3 Series',
+        name: 'BMW 3 Serisi',
         category: 'Sedan',
         price: '$43,800',
-        image: 'https://images.unsplash.com/photo-1698715316484-9fe6320606d6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxCTVclMjAzJTIwc2VyaWVzJTIwc2VkYW58ZW58MXx8fHwxNzcwNjU0MDI2fDA&ixlib=rb-4.1.0&q=80&w=1080',
+        image: 'https://images.unsplash.com/photo-1698715316484-9fe6320606d6?auto=format&fit=crop&q=80&w=1200',
         specs: {
-            hp: '255 HP',
-            speed: '5.6s 0-60',
-            efficiency: '26/36 MPG',
+            hp: '255 BG',
+            speed: '5.6sn 0-100',
+            efficiency: '7.4 Lt/100km',
         },
     },
     {
@@ -33,35 +33,35 @@ const vehicles = [
         name: 'BMW X5 xDrive',
         category: 'SUV',
         price: '$62,800',
-        image: 'https://images.unsplash.com/photo-1615908397724-6dc711db34a7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxCTVclMjBYNSUyMFNVViUyMGx1eHVyeXxlbnwxfHx8fDE3NzA1NTA4OTN8MA&ixlib=rb-4.1.0&q=80&w=1080',
+        image: 'https://images.unsplash.com/photo-1615908397724-6dc711db34a7?auto=format&fit=crop&q=80&w=1200',
         specs: {
-            hp: '335 HP',
-            speed: '5.3s 0-60',
-            efficiency: '21/26 MPG',
+            hp: '335 BG',
+            speed: '5.3sn 0-100',
+            efficiency: '8.9 Lt/100km',
         },
     },
     {
         id: 4,
         name: 'BMW i4 eDrive40',
-        category: 'Electric',
+        category: 'Elektrikli',
         price: '$56,400',
-        image: 'https://images.unsplash.com/photo-1663316265644-d54f76215a09?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxCTVclMjBlbGVjdHJpYyUyMGk0JTIwdmVoaWNsZXxlbnwxfHx8fDE3NzA2NTQwMjh8MA&ixlib=rb-4.1.0&q=80&w=1080',
+        image: 'https://images.unsplash.com/photo-1663316265644-d54f76215a09?auto=format&fit=crop&q=80&w=1200',
         specs: {
-            hp: '335 HP',
-            speed: '5.5s 0-60',
-            efficiency: '301 mi Range',
+            hp: '335 BG',
+            speed: '5.5sn 0-100',
+            efficiency: '484 km Menzil',
         },
     },
     {
         id: 5,
-        name: 'BMW 5 Series',
+        name: 'BMW 5 Serisi',
         category: 'Sedan',
         price: '$57,200',
-        image: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxCTVclMjBzcG9ydHMlMjBjYXIlMjBkcml2aW5nJTIwcm9hZHxlbnwxfHx8fDE3NzA2NTQwMjV8MA&ixlib=rb-4.1.0&q=80&w=1080',
+        image: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&q=80&w=1200',
         specs: {
-            hp: '335 HP',
-            speed: '5.1s 0-60',
-            efficiency: '24/34 MPG',
+            hp: '335 BG',
+            speed: '5.1sn 0-100',
+            efficiency: '7.8 Lt/100km',
         },
     },
     {
@@ -69,24 +69,24 @@ const vehicles = [
         name: 'BMW X7 xDrive40i',
         category: 'SUV',
         price: '$77,850',
-        image: 'https://images.unsplash.com/photo-1764458988314-5ce35e94bf63?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjBjYXIlMjBzaG93cm9vbSUyMGRpc3BsYXl8ZW58MXx8fHwxNzcwNTQ1MTU1fDA&ixlib=rb-4.1.0&q=80&w=1080',
+        image: 'https://images.unsplash.com/photo-1764458988314-5ce35e94bf63?auto=format&fit=crop&q=80&w=1200',
         specs: {
-            hp: '375 HP',
-            speed: '5.8s 0-60',
-            efficiency: '19/24 MPG',
+            hp: '375 BG',
+            speed: '5.8sn 0-100',
+            efficiency: '10.2 Lt/100km',
         },
     },
 ];
 
-const filters = ['All', 'Sedan', 'SUV', 'Performance', 'Electric'];
+const filters = ['Tümü', 'Sedan', 'SUV', 'Performans', 'Elektrikli'];
 
 export default function VehicleShowcase() {
-    const [activeFilter, setActiveFilter] = useState('All');
+    const [activeFilter, setActiveFilter] = useState('Tümü');
     const sectionRef = useRef(null);
     const isInView = useInView(sectionRef);
 
     const filteredVehicles =
-        activeFilter === 'All'
+        activeFilter === 'Tümü'
             ? vehicles
             : vehicles.filter((v) => v.category === activeFilter);
 
@@ -109,7 +109,7 @@ export default function VehicleShowcase() {
                             letterSpacing: '-0.01em',
                         }}
                     >
-                        EXPLORE OUR LINEUP
+                        MODELLERİMİZİ KEŞFEDİN
                     </h2>
                     <p
                         className="text-white/70 max-w-[600px] mx-auto"
@@ -120,7 +120,7 @@ export default function VehicleShowcase() {
                             lineHeight: 1.6,
                         }}
                     >
-                        Discover the perfect BMW for your lifestyle. From dynamic sedans to versatile SUVs and electrifying performance.
+                        Yaşam tarzınız için mükemmel BMW'yi keşfedin. Dinamik sedanlardan çok yönlü SUV'lara ve heyecan verici performansa kadar.
                     </p>
                 </motion.div>
 
@@ -136,8 +136,8 @@ export default function VehicleShowcase() {
                             key={filter}
                             onClick={() => setActiveFilter(filter)}
                             className={`px-8 py-3 border transition-all duration-300 ${activeFilter === filter
-                                    ? 'bg-[#0066B2] border-[#0066B2] text-white shadow-[0_0_20px_rgba(0,102,178,0.4)]'
-                                    : 'border-white/20 text-white/70 hover:border-[#0066B2] hover:text-white'
+                                ? 'bg-[#0066B2] border-[#0066B2] text-white shadow-[0_0_20px_rgba(0,102,178,0.4)]'
+                                : 'border-white/20 text-white/70 hover:border-[#0066B2] hover:text-white'
                                 }`}
                             style={{
                                 fontFamily: 'Montserrat, sans-serif',
@@ -203,7 +203,7 @@ export default function VehicleShowcase() {
                                         fontSize: '18px',
                                     }}
                                 >
-                                    Starting at <span className="text-white">{vehicle.price}</span>
+                                    Başlangıç Fiyatı <span className="text-white">{vehicle.price}</span>
                                 </p>
 
                                 {/* Specs */}
@@ -215,7 +215,7 @@ export default function VehicleShowcase() {
                                                 className="text-xs text-white/50"
                                                 style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 500 }}
                                             >
-                                                POWER
+                                                GÜÇ
                                             </span>
                                         </div>
                                         <p className="text-sm" style={{ fontFamily: 'Inter, sans-serif', fontWeight: 600 }}>
@@ -229,7 +229,7 @@ export default function VehicleShowcase() {
                                                 className="text-xs text-white/50"
                                                 style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 500 }}
                                             >
-                                                0-60
+                                                0-100
                                             </span>
                                         </div>
                                         <p className="text-sm" style={{ fontFamily: 'Inter, sans-serif', fontWeight: 600 }}>
@@ -245,7 +245,7 @@ export default function VehicleShowcase() {
                                                 className="text-xs text-white/50"
                                                 style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 500 }}
                                             >
-                                                {vehicle.category === 'Electric' ? 'RANGE' : 'MPG'}
+                                                {vehicle.category === 'Elektrikli' ? 'MENZİL' : 'TÜKETİM'}
                                             </span>
                                         </div>
                                         <p className="text-sm" style={{ fontFamily: 'Inter, sans-serif', fontWeight: 600 }}>
@@ -260,7 +260,7 @@ export default function VehicleShowcase() {
                                         className="text-sm tracking-wider"
                                         style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 600 }}
                                     >
-                                        LEARN MORE
+                                        İNCELE
                                     </span>
                                     <ArrowRight size={18} className="group-hover/btn:translate-x-1 transition-transform duration-300" />
                                 </button>

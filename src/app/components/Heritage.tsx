@@ -1,20 +1,19 @@
 import { motion } from 'motion/react';
 import { useRef, useEffect, useState } from 'react';
-import { Award, Globe, Users, TrendingUp } from 'lucide-react';
 import { useInView } from './hooks/useInView';
 
 const milestones = [
-    { year: '1916', event: 'BMW Founded', description: 'Bayerische Motoren Werke established in Munich' },
-    { year: '1972', event: 'M Division', description: 'BMW M GmbH created for high-performance vehicles' },
-    { year: '2013', event: 'Electric Era', description: 'Launch of the revolutionary BMW i3' },
-    { year: '2026', event: 'Innovation', description: 'Leading sustainable luxury mobility' },
+    { year: 1916, title: 'BMW Kuruldu', description: 'Bayerische Motoren Werke, havacılık motorları üreticisi olarak kuruldu.' },
+    { year: 1972, title: 'BMW M Lansmanı', description: 'BMW M GmbH\'nin kuruluşuyla yüksek performanslı bir miras doğdu.' },
+    { year: 2013, title: 'i Serisi Devrimi', description: 'BMW i3 ile sürdürülebilir elektrikli mobilite çağı başladı.' },
+    { year: 2024, title: 'Gelecek Vizyonu', description: 'Yenilikçi teknolojiler ve sürdürülebilirlik ile mobilitenin geleceğini şekillendiriyoruz.' },
 ];
 
 const stats = [
-    { icon: TrendingUp, value: 108, suffix: '+', label: 'Years of Excellence', duration: 2000 },
-    { icon: Globe, value: 140, suffix: '+', label: 'Countries Worldwide', duration: 2200 },
-    { icon: Award, value: 2500, suffix: '+', label: 'Awards Won', duration: 2500 },
-    { icon: Users, value: 98, suffix: '%', label: 'Customer Satisfaction', duration: 1800 },
+    { value: 100, label: 'Yıllık Mükemmellik', suffix: '+' },
+    { value: 140, label: 'Ülkede Faaliyet', suffix: '' },
+    { value: 30, label: 'Küresel Üretim', suffix: '+' },
+    { value: 150, label: 'Bin Çalışan', suffix: 'K' },
 ];
 
 export default function Heritage() {
@@ -56,7 +55,7 @@ export default function Heritage() {
                             letterSpacing: '-0.01em',
                         }}
                     >
-                        A LEGACY OF EXCELLENCE
+                        MÜKEMMELLİK MİRASI
                     </h2>
                     <p
                         className="text-white/70 max-w-[700px] mx-auto"
@@ -67,15 +66,13 @@ export default function Heritage() {
                             lineHeight: 1.6,
                         }}
                     >
-                        For over a century, BMW has been at the forefront of automotive innovation,
-                        crafting vehicles that perfectly balance performance, luxury, and technology.
+                        Bir asırdan fazla bir süredir BMW, performans, lüks ve teknolojiyi mükemmel bir şekilde dengeleyen araçlar üreterek otomotiv inovasyonunun ön saflarında yer almaktadır.
                     </p>
                 </motion.div>
 
                 {/* Statistics */}
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 mb-20">
                     {stats.map((stat, index) => {
-                        const Icon = stat.icon;
                         return (
                             <motion.div
                                 key={index}
@@ -84,15 +81,10 @@ export default function Heritage() {
                                 transition={{ duration: 0.6, delay: index * 0.1 }}
                                 className="text-center"
                             >
-                                <div className="flex justify-center mb-4">
-                                    <div className="w-16 h-16 flex items-center justify-center bg-[#0066B2]/10 border border-[#0066B2]/30">
-                                        <Icon size={32} className="text-[#0066B2]" />
-                                    </div>
-                                </div>
                                 <AnimatedCounter
                                     value={stat.value}
                                     suffix={stat.suffix}
-                                    duration={stat.duration}
+                                    duration={2000 + index * 200}
                                     isInView={hasAnimated}
                                 />
                                 <p
@@ -155,7 +147,7 @@ export default function Heritage() {
                                         fontSize: '20px',
                                     }}
                                 >
-                                    {milestone.event}
+                                    {milestone.title}
                                 </h3>
 
                                 {/* Description */}

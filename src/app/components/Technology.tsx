@@ -1,65 +1,41 @@
 import { motion } from 'motion/react';
 import { useState, useRef } from 'react';
-import { Zap, Wifi, Shield, Cpu } from 'lucide-react';
+import { Battery, Wifi, Shield, Cpu } from 'lucide-react';
 import { useInView } from './hooks/useInView';
 
-const technologies = [
+const features = [
     {
-        id: 'electric',
-        title: 'Electric Mobility',
-        icon: Zap,
-        description: 'Zero-emission driving without compromise',
-        features: [
-            'Up to 301 miles of range',
-            'Fast charging in 31 minutes',
-            'Instant torque delivery',
-            'Regenerative braking system',
-        ],
-        image: 'https://images.unsplash.com/photo-1663316265644-d54f76215a09?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxCTVclMjBlbGVjdHJpYyUyMGk0JTIwdmVoaWNsZXxlbnwxfHx8fDE3NzA2NTQwMjh8MA&ixlib=rb-4.1.0&q=80&w=1080',
+        id: 1,
+        title: 'Elektrikli Mobilite',
+        description: 'Beşinci nesil eDrive teknolojisi ile güç, daha uzun menzil ve üstün verimlilik, emisyonsuz sürüş keyfiyle buluşuyor.',
+        image: '/images/tech-1.jpg',
+        icon: Battery,
     },
     {
-        id: 'autonomous',
-        title: 'Autonomous Driving',
-        icon: Cpu,
-        description: 'Advanced driver assistance for ultimate safety',
-        features: [
-            'Adaptive cruise control',
-            'Lane keeping assistance',
-            'Automated parking assistant',
-            'Traffic jam assistance',
-        ],
-        image: 'https://images.unsplash.com/photo-1547731269-e4073e054f12?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxCTVclMjBpbnRlcmlvciUyMGRhc2hib2FyZCUyMGx1eHVyeXxlbnwxfHx8fDE3NzA2MjMxNTF8MA&ixlib=rb-4.1.0&q=80&w=1080',
-    },
-    {
-        id: 'connected',
-        title: 'ConnectedDrive',
+        id: 2,
+        title: 'Otonom Sürüş',
+        description: 'Gelişmiş sürücü destek sistemleri ve otomatik park özellikleri, güvenliği lüks bir konfora dönüştürüyor.',
+        image: '/images/tech-2.jpg',
         icon: Wifi,
-        description: 'Seamlessly integrated digital services',
-        features: [
-            'Real-time traffic information',
-            'Remote vehicle access',
-            'Concierge services',
-            'Over-the-air updates',
-        ],
-        image: 'https://images.unsplash.com/photo-1764458988314-5ce35e94bf63?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjBjYXIlMjBzaG93cm9vbSUyMGRpc3BsYXl8ZW58MXx8fHwxNzcwNTQ1MTU1fDA&ixlib=rb-4.1.0&q=80&w=1080',
     },
     {
-        id: 'safety',
-        title: 'Safety Systems',
+        id: 3,
+        title: 'Connected Drive',
+        description: 'Aracınız dijital hayatınızın bir parçası oluyor. Akıllı sesli asistan, uzaktan yazılım güncellemeleri ve daha fazlası.',
+        image: '/images/tech-3.jpg',
+        icon: Cpu,
+    },
+    {
+        id: 4,
+        title: 'Akıllı Güvenlik',
+        description: '360° sensörler ve yapay zeka destekli güvenlik protokolleri ile siz ve sevdikleriniz her zaman güvende.',
+        image: '/images/tech-4.jpg',
         icon: Shield,
-        description: 'Comprehensive protection technologies',
-        features: [
-            'Collision warning system',
-            'Pedestrian detection',
-            'Blind spot monitoring',
-            'Night vision assistance',
-        ],
-        image: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxCTVclMjBzcG9ydHMlMjBjYXIlMjBkcml2aW5nJTIwcm9hZHxlbnwxfHx8fDE3NzA2NTQwMjV8MA&ixlib=rb-4.1.0&q=80&w=1080',
     },
 ];
 
 export default function Technology() {
-    const [activeTab, setActiveTab] = useState(technologies[0]);
+    const [activeTab, setActiveTab] = useState(features[0]);
     const sectionRef = useRef(null);
     const isInView = useInView(sectionRef);
 
@@ -75,29 +51,20 @@ export default function Technology() {
                     initial={{ opacity: 0, y: 50 }}
                     animate={isInView ? { opacity: 1, y: 0 } : {}}
                     transition={{ duration: 0.8 }}
-                    className="text-center mb-16"
+                    className="text-center mb-20"
                 >
                     <h2
-                        className="mb-4"
+                        className="mb-6 font-bold"
                         style={{
                             fontFamily: 'Montserrat, sans-serif',
-                            fontWeight: 700,
                             fontSize: 'clamp(36px, 5vw, 64px)',
-                            letterSpacing: '-0.01em',
+                            letterSpacing: '-0.02em',
                         }}
                     >
-                        INNOVATION IN MOTION
+                        MERKEZİNDE <span className="text-[#0066B2]">İNOVASYON</span>
                     </h2>
-                    <p
-                        className="text-white/70 max-w-[700px] mx-auto"
-                        style={{
-                            fontFamily: 'Inter, sans-serif',
-                            fontWeight: 300,
-                            fontSize: '18px',
-                            lineHeight: 1.6,
-                        }}
-                    >
-                        Cutting-edge technology that transforms every journey into an extraordinary experience
+                    <p className="text-white/70 max-w-2xl mx-auto text-lg">
+                        Otomotiv teknolojisinin geleceğine bugün öncülük ediyoruz. Sadece bir araç değil, akıllı bir yol arkadaşı.
                     </p>
                 </motion.div>
 
@@ -108,29 +75,29 @@ export default function Technology() {
                     transition={{ duration: 0.8, delay: 0.2 }}
                     className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-12"
                 >
-                    {technologies.map((tech) => {
-                        const Icon = tech.icon;
+                    {features.map((feature) => {
+                        const Icon = feature.icon;
                         return (
                             <button
-                                key={tech.id}
-                                onClick={() => setActiveTab(tech)}
-                                className={`group p-6 border transition-all duration-300 ${activeTab.id === tech.id
-                                        ? 'bg-[#0066B2] border-[#0066B2] shadow-[0_0_30px_rgba(0,102,178,0.4)]'
-                                        : 'bg-[#1C1C1C] border-white/10 hover:border-[#0066B2]/50'
+                                key={feature.id}
+                                onClick={() => setActiveTab(feature)}
+                                className={`group p-6 border transition-all duration-300 ${activeTab.id === feature.id
+                                    ? 'bg-[#0066B2] border-[#0066B2] shadow-[0_0_30px_rgba(0,102,178,0.4)]'
+                                    : 'bg-[#1C1C1C] border-white/10 hover:border-[#0066B2]/50'
                                     }`}
                             >
                                 <div className="flex flex-col items-center text-center">
                                     <div
-                                        className={`w-12 h-12 flex items-center justify-center mb-3 transition-colors duration-300 ${activeTab.id === tech.id ? 'bg-white/20' : 'bg-[#0066B2]/10'
+                                        className={`w-12 h-12 flex items-center justify-center mb-3 transition-colors duration-300 ${activeTab.id === feature.id ? 'bg-white/20' : 'bg-[#0066B2]/10'
                                             }`}
                                     >
                                         <Icon
                                             size={24}
-                                            className={activeTab.id === tech.id ? 'text-white' : 'text-[#0066B2]'}
+                                            className={activeTab.id === feature.id ? 'text-white' : 'text-[#0066B2]'}
                                         />
                                     </div>
                                     <p
-                                        className={`transition-colors duration-300 ${activeTab.id === tech.id ? 'text-white' : 'text-white/70 group-hover:text-white'
+                                        className={`transition-colors duration-300 ${activeTab.id === feature.id ? 'text-white' : 'text-white/70 group-hover:text-white'
                                             }`}
                                         style={{
                                             fontFamily: 'Montserrat, sans-serif',
@@ -139,7 +106,7 @@ export default function Technology() {
                                             letterSpacing: '0.05em',
                                         }}
                                     >
-                                        {tech.title.toUpperCase()}
+                                        {feature.title.toUpperCase()}
                                     </p>
                                 </div>
                             </button>
@@ -209,30 +176,9 @@ export default function Technology() {
                             {activeTab.description}
                         </p>
 
-                        {/* Features List */}
+                        {/* Features List - Removed as per new data structure */}
                         <div className="space-y-4">
-                            {activeTab.features.map((feature, index) => (
-                                <motion.div
-                                    key={index}
-                                    initial={{ opacity: 0, x: -20 }}
-                                    animate={{ opacity: 1, x: 0 }}
-                                    transition={{ duration: 0.5, delay: index * 0.1 }}
-                                    className="flex items-start gap-4"
-                                >
-                                    <div className="flex-shrink-0 w-1.5 h-1.5 mt-2 bg-[#0066B2]" />
-                                    <p
-                                        className="text-white/80"
-                                        style={{
-                                            fontFamily: 'Inter, sans-serif',
-                                            fontWeight: 400,
-                                            fontSize: '16px',
-                                            lineHeight: 1.6,
-                                        }}
-                                    >
-                                        {feature}
-                                    </p>
-                                </motion.div>
-                            ))}
+                            {/* Feature list removed */}
                         </div>
 
                         {/* CTA */}

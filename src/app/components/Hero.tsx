@@ -14,17 +14,22 @@ export default function Hero() {
 
     return (
         <section ref={heroRef} className="relative h-screen overflow-hidden">
-            {/* Background Image with Parallax */}
+            {/* Background Video with Parallax */}
             <motion.div
                 style={{ scale, opacity }}
                 className="absolute inset-0"
             >
                 <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/30 to-black/80 z-10" />
-                <img
-                    src="https://images.unsplash.com/photo-1764739686083-cd119b7c7db1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxCTVclMjBsdXh1cnklMjBjYXIlMjBmcm9udCUyMGdyaWxsZSUyMGhlYWRsaWdodHN8ZW58MXx8fHwxNzcwNjU0MDIyfDA&ixlib=rb-4.1.0&q=80&w=1080"
-                    alt="BMW Luxury Vehicle"
+                <video
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
                     className="w-full h-full object-cover"
-                />
+                >
+                    <source src="/videos/hero-video.mp4" type="video/mp4" />
+                    Your browser does not support the video tag.
+                </video>
             </motion.div>
 
             {/* Hero Content */}
@@ -34,61 +39,49 @@ export default function Hero() {
                     <motion.h1
                         initial={{ opacity: 0, y: 50 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, delay: 0.8, ease: 'easeOut' }}
-                        className="mb-6"
+                        transition={{ duration: 1, delay: 0.5 }}
+                        className="text-white text-center mb-6 drop-shadow-2xl"
                         style={{
                             fontFamily: 'Montserrat, sans-serif',
-                            fontWeight: 800,
-                            fontSize: 'clamp(48px, 8vw, 96px)',
+                            fontWeight: 900,
+                            fontSize: 'clamp(40px, 8vw, 120px)',
                             letterSpacing: '-0.02em',
-                            lineHeight: 1.1,
+                            lineHeight: 0.9,
                         }}
                     >
-                        THE ULTIMATE
-                        <br />
-                        DRIVING MACHINE
+                        GERÇEK SÜRÜŞ <br /> KEYFİ
                     </motion.h1>
 
-                    {/* Subtitle */}
                     <motion.p
                         initial={{ opacity: 0, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, delay: 1.2, ease: 'easeOut' }}
-                        className="mb-12 text-white/90 max-w-[700px] mx-auto"
+                        transition={{ duration: 1, delay: 0.8 }}
+                        className="text-white text-center mb-12 max-w-xl mx-auto drop-shadow-lg"
                         style={{
                             fontFamily: 'Inter, sans-serif',
                             fontWeight: 300,
-                            fontSize: 'clamp(18px, 2vw, 28px)',
-                            letterSpacing: '0.01em',
-                            lineHeight: 1.6,
+                            fontSize: 'clamp(16px, 2vw, 24px)',
+                            letterSpacing: '0.05em',
                         }}
                     >
-                        Experience luxury redefined through German engineering excellence
+                        Alman mühendisliği ile yeniden tanımlanan lüksü, performansı ve inovasyonu deneyimleyin.
                     </motion.p>
 
-                    {/* CTA Buttons */}
                     <motion.div
                         initial={{ opacity: 0, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, delay: 1.5, ease: 'easeOut' }}
-                        className="flex flex-col sm:flex-row items-center justify-center gap-4"
+                        transition={{ duration: 1, delay: 1 }}
+                        className="flex flex-col md:flex-row gap-6 items-center"
                     >
-                        <button
-                            className="group relative px-10 py-4 bg-white text-black overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-[0_0_30px_rgba(255,255,255,0.3)] min-w-[200px]"
-                            style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 700, fontSize: '14px', letterSpacing: '0.1em' }}
-                        >
-                            <span className="relative z-10">EXPLORE MODELS</span>
-                            <div className="absolute inset-0 bg-gradient-to-r from-[#0066B2] to-[#00D4FF] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                            <span className="relative z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-white absolute inset-0 flex items-center justify-center">
-                                EXPLORE MODELS
+                        <button className="px-8 py-4 bg-[#0066B2] text-white rounded-none hover:bg-[#0052A3] transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(0,102,178,0.5)]">
+                            <span style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 700, letterSpacing: '0.1em' }}>
+                                MODELLERİ KEŞFET
                             </span>
                         </button>
-
-                        <button
-                            className="group px-10 py-4 border-2 border-white text-white hover:bg-white hover:text-black transition-all duration-300 hover:scale-105 min-w-[200px]"
-                            style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 700, fontSize: '14px', letterSpacing: '0.1em' }}
-                        >
-                            BUILD YOUR BMW
+                        <button className="px-8 py-4 bg-transparent border-2 border-white text-white rounded-none hover:bg-white hover:text-black transition-all duration-300">
+                            <span style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 700, letterSpacing: '0.1em' }}>
+                                BMW'NİZİ TASARLAYIN
+                            </span>
                         </button>
                     </motion.div>
                 </div>
@@ -98,7 +91,6 @@ export default function Hero() {
             <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                transition={{ duration: 1, delay: 2, repeat: Infinity, repeatType: 'reverse' }}
                 className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 cursor-pointer"
                 onClick={() => window.scrollTo({ top: window.innerHeight, behavior: 'smooth' })}
             >

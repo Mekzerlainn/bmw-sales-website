@@ -5,36 +5,36 @@ import { useInView } from './hooks/useInView';
 
 const footerLinks = {
     models: [
-        { label: '3 Series', href: '#' },
-        { label: '5 Series', href: '#' },
+        { label: '3 Serisi', href: '#' },
+        { label: '5 Serisi', href: '#' },
         { label: 'X5', href: '#' },
         { label: 'X7', href: '#' },
-        { label: 'M Series', href: '#' },
-        { label: 'i4 Electric', href: '#' },
+        { label: 'M Serisi', href: '#' },
+        { label: 'i4 Elektrikli', href: '#' },
     ],
     ownership: [
-        { label: 'Finance Options', href: '#' },
-        { label: 'Maintenance', href: '#' },
-        { label: 'Warranty', href: '#' },
-        { label: 'Insurance', href: '#' },
-        { label: 'Roadside Assistance', href: '#' },
-        { label: 'Owner Portal', href: '#' },
+        { label: 'Finansman Seçenekleri', href: '#' },
+        { label: 'Bakım', href: '#' },
+        { label: 'Garanti', href: '#' },
+        { label: 'Sigorta', href: '#' },
+        { label: 'Yol Yardımı', href: '#' },
+        { label: 'Sürücü Portalı', href: '#' },
     ],
     company: [
-        { label: 'About BMW', href: '#' },
-        { label: 'Careers', href: '#' },
-        { label: 'Sustainability', href: '#' },
-        { label: 'Press', href: '#' },
-        { label: 'Investor Relations', href: '#' },
-        { label: 'Contact Us', href: '#' },
+        { label: 'BMW Hakkında', href: '#' },
+        { label: 'Kariyer', href: '#' },
+        { label: 'Sürdürülebilirlik', href: '#' },
+        { label: 'Basın', href: '#' },
+        { label: 'Yatırımcı İlişkileri', href: '#' },
+        { label: 'İletişim', href: '#' },
     ],
     experience: [
-        { label: 'Test Drive', href: '#' },
-        { label: 'Find a Dealer', href: '#' },
-        { label: 'BMW Events', href: '#' },
-        { label: 'Driving Experience', href: '#' },
-        { label: 'Museum', href: '#' },
-        { label: 'Merchandise', href: '#' },
+        { label: 'Test Sürüşü', href: '#' },
+        { label: 'Yetkili Satıcı Bul', href: '#' },
+        { label: 'BMW Etkinlikleri', href: '#' },
+        { label: 'Sürüş Deneyimi', href: '#' },
+        { label: 'Müze', href: '#' },
+        { label: 'Ürünler', href: '#' },
     ],
 };
 
@@ -62,13 +62,12 @@ export default function Footer() {
                         className="lg:col-span-2"
                     >
                         {/* Logo */}
-                        <div className="flex items-center justify-center w-16 h-16 rounded-full border-2 border-white mb-6">
-                            <span
-                                className="text-2xl tracking-tight"
-                                style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 800 }}
-                            >
-                                BMW
-                            </span>
+                        <div className="flex items-center justify-center w-16 h-16 rounded-full border-2 border-transparent bg-white overflow-hidden mb-6">
+                            <img
+                                src="https://upload.wikimedia.org/wikipedia/commons/4/44/BMW.svg"
+                                alt="BMW Logo"
+                                className="w-full h-full object-cover"
+                            />
                         </div>
 
                         <p
@@ -80,7 +79,7 @@ export default function Footer() {
                                 lineHeight: 1.7,
                             }}
                         >
-                            The Ultimate Driving Machine. Experience luxury, performance, and innovation in every journey.
+                            Gerçek Sürüş Keyfi. Her yolculukta lüks, performans ve inovasyonu deneyimleyin.
                         </p>
 
                         {/* Social Links */}
@@ -118,7 +117,10 @@ export default function Footer() {
                                     letterSpacing: '0.1em',
                                 }}
                             >
-                                {category.toUpperCase()}
+                                {category === 'models' ? 'MODELLER' :
+                                    category === 'ownership' ? 'SAHİPLİK' :
+                                        category === 'company' ? 'ŞİRKET' :
+                                            'DENEYİM'}
                             </h3>
                             <ul className="space-y-3">
                                 {links.map((link) => (
@@ -154,19 +156,19 @@ export default function Footer() {
                                     fontSize: '24px',
                                 }}
                             >
-                                Stay Connected
+                                Bağlantıda Kalın
                             </h3>
                             <p
                                 className="text-white/60"
                                 style={{ fontFamily: 'Inter, sans-serif', fontWeight: 300, fontSize: '14px' }}
                             >
-                                Subscribe to receive the latest BMW news, offers, and updates
+                                En son BMW haberlerini, tekliflerini ve güncellemelerini almak için abone olun
                             </p>
                         </div>
                         <div className="flex gap-3">
                             <input
                                 type="email"
-                                placeholder="Enter your email"
+                                placeholder="E-posta adresiniz"
                                 className="flex-1 px-6 py-3 bg-[#1C1C1C] border border-white/10 text-white placeholder:text-white/40 focus:outline-none focus:border-[#0066B2] transition-colors"
                                 style={{ fontFamily: 'Inter, sans-serif', fontSize: '14px' }}
                             />
@@ -179,7 +181,7 @@ export default function Footer() {
                                         letterSpacing: '0.05em',
                                     }}
                                 >
-                                    SUBSCRIBE
+                                    ABONE OL
                                 </span>
                             </button>
                         </div>
@@ -202,13 +204,13 @@ export default function Footer() {
                                 className="mb-1 text-sm text-white/50"
                                 style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 600 }}
                             >
-                                CALL US
+                                BİZİ ARAYIN
                             </p>
                             <p
                                 className="text-white"
                                 style={{ fontFamily: 'Inter, sans-serif', fontWeight: 500, fontSize: '16px' }}
                             >
-                                1-800-BMW-USA
+                                444 22 69
                             </p>
                         </div>
                     </div>
@@ -222,13 +224,13 @@ export default function Footer() {
                                 className="mb-1 text-sm text-white/50"
                                 style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 600 }}
                             >
-                                EMAIL US
+                                BİZE YAZIN
                             </p>
                             <p
                                 className="text-white"
                                 style={{ fontFamily: 'Inter, sans-serif', fontWeight: 500, fontSize: '16px' }}
                             >
-                                contact@bmw.com
+                                iletisim@bmw.com.tr
                             </p>
                         </div>
                     </div>
@@ -242,14 +244,14 @@ export default function Footer() {
                                 className="mb-1 text-sm text-white/50"
                                 style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 600 }}
                             >
-                                FIND DEALER
+                                YETKİLİ SATICI BUL
                             </p>
                             <a
                                 href="#"
                                 className="text-[#0066B2] hover:text-[#00D4FF] transition-colors"
                                 style={{ fontFamily: 'Inter, sans-serif', fontWeight: 500, fontSize: '16px' }}
                             >
-                                Locate Nearest →
+                                En Yakınını Bul →
                             </a>
                         </div>
                     </div>
@@ -266,11 +268,11 @@ export default function Footer() {
                         className="text-white/40 text-sm"
                         style={{ fontFamily: 'Inter, sans-serif', fontWeight: 300 }}
                     >
-                        © 2026 BMW of North America, LLC. All rights reserved.
+                        © 2026 BMW Türkiye. Tüm hakları saklıdır.
                     </p>
 
                     <div className="flex flex-wrap gap-6">
-                        {['Privacy Policy', 'Terms of Use', 'Cookie Settings', 'Accessibility'].map((link) => (
+                        {['Gizlilik Politikası', 'Kullanım Şartları', 'Çerez Ayarları', 'Erişilebilirlik'].map((link) => (
                             <a
                                 key={link}
                                 href="#"

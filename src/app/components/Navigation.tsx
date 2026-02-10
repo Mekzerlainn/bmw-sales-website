@@ -10,11 +10,11 @@ export default function Navigation({ isScrolled }: NavigationProps) {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
     const navLinks = [
-        { label: 'MODELS', href: '#models' },
-        { label: 'ELECTRIC', href: '#electric' },
-        { label: 'PERFORMANCE', href: '#performance' },
-        { label: 'INNOVATION', href: '#innovation' },
-        { label: 'OWNERSHIP', href: '#ownership' },
+        { label: 'MODELLER', href: '#models' },
+        { label: 'ELEKTRİKLİ', href: '#electric' },
+        { label: 'PERFORMANS', href: '#performance' },
+        { label: 'İNOVASYON', href: '#innovation' },
+        { label: 'HİZMETLER', href: '#ownership' },
     ];
 
     return (
@@ -34,10 +34,12 @@ export default function Navigation({ isScrolled }: NavigationProps) {
                         transition={{ delay: 0.3 }}
                         className="flex items-center"
                     >
-                        <div className="flex items-center justify-center w-12 h-12 rounded-full border-2 border-white">
-                            <span className="text-xl tracking-tight" style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 800 }}>
-                                BMW
-                            </span>
+                        <div className="flex items-center justify-center w-12 h-12 rounded-full border-2 border-transparent bg-white overflow-hidden">
+                            <img
+                                src="https://upload.wikimedia.org/wikipedia/commons/4/44/BMW.svg"
+                                alt="BMW Logo"
+                                className="w-full h-full object-cover"
+                            />
                         </div>
                     </motion.div>
 
@@ -70,11 +72,11 @@ export default function Navigation({ isScrolled }: NavigationProps) {
                     >
                         <button className="px-6 py-2.5 text-sm tracking-wider hover:text-[#0066B2] transition-colors duration-300"
                             style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 600 }}>
-                            FIND DEALER
+                            YETKİLİ SATICI BUL
                         </button>
                         <button className="px-6 py-2.5 bg-[#0066B2] text-white text-sm tracking-wider hover:bg-[#0052A3] hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-[0_0_20px_rgba(0,102,178,0.5)]"
                             style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 600 }}>
-                            TEST DRIVE
+                            TEST SÜRÜŞÜ
                         </button>
                     </motion.div>
 
@@ -110,11 +112,11 @@ export default function Navigation({ isScrolled }: NavigationProps) {
                             <div className="flex flex-col gap-3 mt-4">
                                 <button className="w-full px-6 py-3 text-sm tracking-wider border border-white hover:bg-white hover:text-black transition-all"
                                     style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 600 }}>
-                                    FIND DEALER
+                                    YETKİLİ SATICI BUL
                                 </button>
                                 <button className="w-full px-6 py-3 bg-[#0066B2] text-white text-sm tracking-wider hover:bg-[#0052A3] transition-all"
                                     style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 600 }}>
-                                    TEST DRIVE
+                                    TEST SÜRÜŞÜ
                                 </button>
                             </div>
                         </div>

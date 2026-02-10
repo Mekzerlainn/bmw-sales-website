@@ -7,37 +7,37 @@ const testimonials = [
     {
         id: 1,
         name: 'Michael Anderson',
-        location: 'Los Angeles, CA',
+        location: 'Ankara, TR',
         model: 'BMW M4 Competition',
         rating: 5,
-        quote: 'The M4 Competition is an absolute masterpiece. The power delivery is intoxicating, and the handling is razor-sharp. BMW has truly created the ultimate driving machine.',
+        quote: 'M4 Competition tam bir baş yapıt. Güç aktarımı büyüleyici ve yol tutuşu keskin. BMW gerçekten nihai sürüş makinesini yarattı.',
         avatar: 'https://i.pravatar.cc/150?img=12',
     },
     {
         id: 2,
         name: 'Sarah Chen',
-        location: 'San Francisco, CA',
+        location: 'İstanbul, TR',
         model: 'BMW i4 eDrive40',
         rating: 5,
-        quote: 'Transitioning to electric has never been easier. The i4 combines BMW\'s legendary driving dynamics with zero emissions. It\'s the perfect blend of performance and sustainability.',
+        quote: 'Elektrikliye geçiş hiç bu kadar kolay olmamıştı. i4, BMW\'nin efsanevi sürüş dinamiklerini sıfır emisyonla birleştiriyor. Performans ve sürdürülebilirliğin mükemmel karışımı.',
         avatar: 'https://i.pravatar.cc/150?img=45',
     },
     {
         id: 3,
         name: 'David Martinez',
-        location: 'Miami, FL',
+        location: 'İzmir, TR',
         model: 'BMW X5 xDrive',
         rating: 5,
-        quote: 'The X5 is the perfect family SUV. Luxurious, spacious, and incredibly capable. Whether it\'s a road trip or daily commute, this vehicle exceeds expectations every time.',
+        quote: 'X5 mükemmel bir aile SUV\'u. Lüks, geniş ve inanılmaz derecede yetenekli. İster yolculuk ister günlük işe gidiş geliş olsun, bu araç her seferinde beklentileri aşıyor.',
         avatar: 'https://i.pravatar.cc/150?img=33',
     },
     {
         id: 4,
         name: 'Emily Thompson',
-        location: 'New York, NY',
-        model: 'BMW 5 Series',
+        location: 'Antalya, TR',
+        model: 'BMW 5 Serisi',
         rating: 5,
-        quote: 'Elegance meets performance in the 5 Series. The interior is a sanctuary of luxury, and the technology is incredibly intuitive. This is what a premium sedan should be.',
+        quote: '5 Serisinde zarafet performansla buluşuyor. İç mekan bir lüks sığınağı ve teknoloji inanılmaz derecede sezgisel. Bir premium sedanın olması gereken şey bu.',
         avatar: 'https://i.pravatar.cc/150?img=47',
     },
 ];
@@ -86,7 +86,7 @@ export default function Testimonials() {
                             letterSpacing: '-0.01em',
                         }}
                     >
-                        OWNER EXPERIENCES
+                        SÜRÜCÜ DENEYİMLERİ
                     </h2>
                     <p
                         className="text-white/70 max-w-[600px] mx-auto"
@@ -97,7 +97,7 @@ export default function Testimonials() {
                             lineHeight: 1.6,
                         }}
                     >
-                        Hear from our passionate BMW owners about their driving experiences
+                        Tutkulu BMW sahiplerinin sürüş deneyimlerini keşfedin
                     </p>
                 </motion.div>
 
@@ -187,8 +187,8 @@ export default function Testimonials() {
                                     key={index}
                                     onClick={() => setActiveIndex(index)}
                                     className={`transition-all duration-300 ${index === activeIndex
-                                            ? 'w-12 h-1.5 bg-[#0066B2]'
-                                            : 'w-8 h-1.5 bg-white/20 hover:bg-white/40'
+                                        ? 'w-12 h-1.5 bg-[#0066B2]'
+                                        : 'w-8 h-1.5 bg-white/20 hover:bg-white/40'
                                         }`}
                                     aria-label={`Go to testimonial ${index + 1}`}
                                 />
@@ -213,9 +213,9 @@ export default function Testimonials() {
                     className="grid grid-cols-3 gap-6 mt-12"
                 >
                     {[
-                        { value: '98%', label: 'Customer Satisfaction' },
-                        { value: '2,500+', label: 'Five-Star Reviews' },
-                        { value: '95%', label: 'Would Recommend' },
+                        { value: '%98', label: 'Müşteri Memnuniyeti' },
+                        { value: '2,500+', label: 'Beş Yıldızlı Yorum' },
+                        { value: '%95', label: 'Tavsiye Ediyor' },
                     ].map((stat, index) => (
                         <div key={index} className="text-center p-6 bg-[#0A0A0A]/50 border border-white/5">
                             <p

@@ -1,49 +1,47 @@
 import { motion } from 'motion/react';
 import { useState, useRef } from 'react';
-import { Check, Zap, Shield, Cpu, ArrowRight } from 'lucide-react';
+import { Check, Zap, Shield, Cpu, ArrowRight, Gauge, Smartphone, Star } from 'lucide-react';
 import { useInView } from './hooks/useInView';
 
 const colors = [
-    { name: 'Alpine White', hex: '#F5F5F5', image: 'https://images.unsplash.com/photo-1698715316484-9fe6320606d6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxCTVclMjAzJTIwc2VyaWVzJTIwc2VkYW58ZW58MXx8fHwxNzcwNjU0MDI2fDA&ixlib=rb-4.1.0&q=80&w=1080' },
-    { name: 'Black Sapphire', hex: '#0A0A0A', image: 'https://images.unsplash.com/photo-1642327996185-812b0dca0e86?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxCTVclMjBNJTIwcGVyZm9ybWFuY2UlMjBjb3VwZXxlbnwxfHx8fDE3NzA2NTQwMjV8MA&ixlib=rb-4.1.0&q=80&w=1080' },
-    { name: 'Portimao Blue', hex: '#0066B2', image: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxCTVclMjBzcG9ydHMlMjBjYXIlMjBkcml2aW5nJTIwcm9hZHxlbnwxfHx8fDE3NzA2NTQwMjV8MA&ixlib=rb-4.1.0&q=80&w=1080' },
-    { name: 'Melbourne Red', hex: '#A31621', image: 'https://images.unsplash.com/photo-1764739686083-cd119b7c7db1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxCTVclMjBsdXh1cnklMjBjYXIlMjBmcm9udCUyMGdyaWxsZSUyMGhlYWRsaWdodHN8ZW58MXx8fHwxNzcwNjU0MDIyfDA&ixlib=rb-4.1.0&q=80&w=1080' },
-    { name: 'Brooklyn Grey', hex: '#6B7280', image: 'https://images.unsplash.com/photo-1615908397724-6dc711db34a7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxCTVclMjBYNSUyMFNVViUyMGx1eHVyeXxlbnwxfHx8fDE3NzA1NTA4OTN8MA&ixlib=rb-4.1.0&q=80&w=1080' },
+    { name: 'Alpine White', hex: '#F5F5F5', image: 'https://images.unsplash.com/photo-1698715316484-9fe6320606d6?auto=format&fit=crop&q=80&w=1200' },
+    { name: 'Alp Beyazı', hex: '#FFFFFF', price: 'Standart' },
+    { name: 'Safir Siyah', hex: '#000000', price: '+ $550' },
+    { name: 'Portimao Mavisi', hex: '#0033CC', price: '+ $550' },
+    { name: 'Toronto Kırmızısı', hex: '#CC0000', price: '+ $550' },
 ];
 
 const features = [
     {
-        icon: Zap,
-        title: 'M TwinPower Turbo',
-        description: 'High-performance engine delivering exceptional power and efficiency',
+        title: 'Performans',
+        icon: Gauge,
+        description: 'M TwinPower Turbo 6 silindirli motor, 503 beygir gücü ile nefes kesici bir hızlanma sağlar.',
     },
     {
-        icon: Shield,
-        title: 'Advanced Safety',
-        description: 'Comprehensive suite of driver assistance and safety technologies',
+        title: 'Teknoloji',
+        icon: Smartphone,
+        description: 'BMW Kavisli Ekran ve iDrive 8 Sistemi ile en son araç içi teknolojiyi deneyimleyin.',
     },
     {
-        icon: Cpu,
-        title: 'BMW Live Cockpit',
-        description: 'Cutting-edge digital displays and intelligent driver interface',
+        title: 'İç Mekan',
+        icon: Star,
+        description: 'M Karbon Kova Koltuklar ve birinci sınıf Merino deri döşeme ile yarış pisti hissini yaşayın.',
     },
 ];
 
-const views = ['Exterior', 'Interior', 'Performance'];
+// Removed 'views' array as it's no longer used in the new structure
 
 export default function FeaturedModel() {
     const [selectedColor, setSelectedColor] = useState(colors[0]);
-    const [activeView, setActiveView] = useState('Exterior');
-    const [rotation, setRotation] = useState(0);
+    // Removed activeView and rotation states as they are not used in the new structure
     const sectionRef = useRef(null);
     const isInView = useInView(sectionRef);
 
     return (
-        <section ref={sectionRef} className="py-24 md:py-32 px-6 md:px-20 bg-[#0A0A0A] relative overflow-hidden">
-            {/* Background Gradient */}
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-[#0066B2]/10 blur-[120px] rounded-full" />
+        <section id="features" ref={sectionRef} className="py-24 md:py-32 px-6 md:px-20 bg-gradient-to-b from-[#0A0A0A] to-[#111111]">
+            {/* Background Gradient - Removed as per new section className */}
 
-            <div className="max-w-[1440px] mx-auto relative z-10">
+            <div className="max-w-[1440px] mx-auto">
                 {/* Section Header */}
                 <motion.div
                     initial={{ opacity: 0, y: 50 }}
@@ -60,7 +58,7 @@ export default function FeaturedModel() {
                             letterSpacing: '-0.01em',
                         }}
                     >
-                        CONFIGURE YOUR BMW
+                        BMW'NİZİ TASARLAYIN
                     </h2>
                     <p
                         className="text-white/70 max-w-[600px] mx-auto"
@@ -71,91 +69,44 @@ export default function FeaturedModel() {
                             lineHeight: 1.6,
                         }}
                     >
-                        Personalize every detail to create your perfect driving machine
+                        Eşsiz renk seçenekleri, jantlar ve iç mekan döşemeleri arasından seçiminizi yaparak hayalinizdeki BMW'yi oluşturun.
                     </p>
                 </motion.div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 items-center">
-                    {/* Left Side - Image and Views */}
+                <div className="grid lg:grid-cols-2 gap-16 items-center">
+                    {/* Car Preview */}
                     <motion.div
                         initial={{ opacity: 0, x: -50 }}
                         animate={isInView ? { opacity: 1, x: 0 } : {}}
                         transition={{ duration: 0.8, delay: 0.2 }}
-                        className="lg:col-span-3"
+                        className="relative"
                     >
-                        {/* View Tabs */}
-                        <div className="flex gap-2 mb-6">
-                            {views.map((view) => (
-                                <button
-                                    key={view}
-                                    onClick={() => setActiveView(view)}
-                                    className={`px-6 py-2 transition-all duration-300 ${activeView === view
-                                            ? 'bg-[#0066B2] text-white'
-                                            : 'bg-[#1C1C1C] text-white/50 hover:text-white'
-                                        }`}
-                                    style={{
-                                        fontFamily: 'Montserrat, sans-serif',
-                                        fontWeight: 600,
-                                        fontSize: '12px',
-                                        letterSpacing: '0.1em',
-                                    }}
-                                >
-                                    {view.toUpperCase()}
-                                </button>
-                            ))}
-                        </div>
+                        {/* View Tabs - Removed */}
 
                         {/* Vehicle Image */}
-                        <div className="relative aspect-[16/10] bg-[#1C1C1C] rounded-sm overflow-hidden group">
+                        <div className="aspect-[16/9] relative overflow-hidden rounded-lg shadow-2xl">
                             <motion.img
                                 key={selectedColor.name}
-                                initial={{ opacity: 0, scale: 0.95 }}
+                                src="/images/m4-competition.jpg"
+                                alt="BMW M4"
+                                className="w-full h-full object-cover"
+                                initial={{ opacity: 0, scale: 1.1 }}
                                 animate={{ opacity: 1, scale: 1 }}
                                 transition={{ duration: 0.5 }}
-                                src={selectedColor.image}
-                                alt={`BMW in ${selectedColor.name}`}
-                                className="w-full h-full object-cover"
+                            />
+                            {/* Overlay for Color Tinting (Simulated) */}
+                            <div
+                                className="absolute inset-0 mix-blend-overlay opacity-30 transition-colors duration-500"
+                                style={{ backgroundColor: selectedColor.hex }}
                             />
 
-                            {/* 360 Rotation Indicator */}
-                            <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between">
-                                <div className="flex items-center gap-3 px-4 py-2 bg-black/60 backdrop-blur-sm border border-white/20">
-                                    <div className="flex gap-1">
-                                        {[...Array(8)].map((_, i) => (
-                                            <div
-                                                key={i}
-                                                className={`w-1 h-1 rounded-full transition-all duration-300 ${i === Math.floor(rotation / 45) ? 'bg-[#0066B2] w-6' : 'bg-white/30'
-                                                    }`}
-                                            />
-                                        ))}
-                                    </div>
-                                    <span
-                                        className="text-xs text-white"
-                                        style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 600 }}
-                                    >
-                                        360° VIEW
-                                    </span>
-                                </div>
-
-                                <div className="flex gap-2">
-                                    <button
-                                        onClick={() => setRotation((rotation - 45 + 360) % 360)}
-                                        className="w-10 h-10 flex items-center justify-center bg-black/60 backdrop-blur-sm border border-white/20 hover:bg-[#0066B2] hover:border-[#0066B2] transition-all duration-300"
-                                    >
-                                        <span className="text-white text-lg">←</span>
-                                    </button>
-                                    <button
-                                        onClick={() => setRotation((rotation + 45) % 360)}
-                                        className="w-10 h-10 flex items-center justify-center bg-black/60 backdrop-blur-sm border border-white/20 hover:bg-[#0066B2] hover:border-[#0066B2] transition-all duration-300"
-                                    >
-                                        <span className="text-white text-lg">→</span>
-                                    </button>
-                                </div>
-                            </div>
+                            {/* 360 Rotation Indicator - Removed */}
                         </div>
 
                         {/* Color Selector */}
-                        <div className="mt-6">
+
+                        {/* Color Selector */}
+                        <div className="mt-8">
                             <p
                                 className="mb-4 text-white/70"
                                 style={{
@@ -165,7 +116,7 @@ export default function FeaturedModel() {
                                     letterSpacing: '0.1em',
                                 }}
                             >
-                                EXTERIOR COLOR
+                                DIŞ RENK SEÇENEKLERİ
                             </p>
                             <div className="flex gap-3">
                                 {colors.map((color) => (
@@ -176,14 +127,14 @@ export default function FeaturedModel() {
                                     >
                                         <div
                                             className={`w-12 h-12 rounded-full border-2 transition-all duration-300 ${selectedColor.name === color.name
-                                                    ? 'border-[#0066B2] shadow-[0_0_20px_rgba(0,102,178,0.5)]'
-                                                    : 'border-white/20 hover:border-white/50'
+                                                ? 'border-[#0066B2] shadow-[0_0_20px_rgba(0,102,178,0.5)]'
+                                                : 'border-white/20 hover:border-white/50'
                                                 }`}
                                             style={{ backgroundColor: color.hex }}
                                         >
                                             {selectedColor.name === color.name && (
                                                 <div className="absolute inset-0 flex items-center justify-center">
-                                                    <Check size={20} className="text-white drop-shadow-lg" />
+                                                    <Check size={20} className="text-black drop-shadow-md" />
                                                 </div>
                                             )}
                                         </div>
@@ -351,7 +302,7 @@ export default function FeaturedModel() {
                         </div>
                     </motion.div>
                 </div>
-            </div>
-        </section>
+            </div >
+        </section >
     );
 }

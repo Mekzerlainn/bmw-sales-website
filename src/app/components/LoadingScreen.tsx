@@ -43,14 +43,13 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
                         initial={{ scale: 0.8, opacity: 0 }}
                         animate={{ scale: 1, opacity: 1 }}
                         transition={{ duration: 0.5 }}
-                        className="flex items-center justify-center w-24 h-24 rounded-full border-2 border-white mb-8 mx-auto"
+                        className="flex items-center justify-center w-24 h-24 rounded-full border-2 border-transparent bg-white overflow-hidden mb-8 mx-auto"
                     >
-                        <span
-                            className="text-4xl tracking-tight text-white"
-                            style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 800 }}
-                        >
-                            BMW
-                        </span>
+                        <img
+                            src="https://upload.wikimedia.org/wikipedia/commons/4/44/BMW.svg"
+                            alt="BMW Logo"
+                            className="w-full h-full object-cover"
+                        />
                     </motion.div>
 
                     {/* Loading Bar */}
@@ -70,7 +69,7 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
                         className="mt-6 text-white/50 tracking-widest"
                         style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 500, fontSize: '12px' }}
                     >
-                        LOADING EXPERIENCE
+                        DENEYİM YÜKLENİYOR
                     </motion.p>
                 </div>
             </motion.div>
